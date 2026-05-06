@@ -1,7 +1,7 @@
 function get(key){
-    return this.sourceObject[key];
+    return this[key];
 }
 function set(key, value){
-    sourceObject[key] = value;
-    return this.sourceObject[key];
+    this[key] = value;
+    return this[key];
 }

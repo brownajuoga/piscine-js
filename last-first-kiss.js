@@ -7,5 +7,5 @@ function last(arr){
 }
 
 function kiss(arr){
-    return [first(arr), last(arr)];
+    return [last(arr), first(arr)];
 }

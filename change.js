@@ -1,5 +1,5 @@
 function get(key){
-    return sourceObject[arg];
+    return sourceObject[key];
 }
 function set(key, value){
     sourceObject[key] = value;

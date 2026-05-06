@@ -27,6 +27,6 @@ function dogYears(planet, age){
             break;
     }
 
-    result = age/((365.25 * 24 * 60 * 60) * obperiod) * 7;
+    let result = age/((365.25 * 24 * 60 * 60) * obperiod) * 7;
     return Number(result.toFixed(2));
 }

@@ -1,7 +1,14 @@
-function get(key){
-    return this[key];
+const sourceObject = {
+  num: 42,
+  bool: true,
+  str: "some text",
+  log: console.log,
+};
+
+function get(arg){
+    return sourceObject[arg];
 }
-function set(key, value){
-    this[key] = value;
-    return this[key];
+function set(key, val){
+    sourceObject[key] = val;
+    return sourceObject[key];
 }

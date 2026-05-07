@@ -1,47 +1,81 @@
 const is = {};
 
 is.num = function(value) {
-    if (typeof value !== 'number') return false;
-    if (Number.isNaN(value)) return false;
+    if (typeof value !== 'number') {
+        return false;
+    }
+    if (Number.isNaN(value)) {
+        return false;
+    }
     return true;
 };
 
 is.nan = function(value) {
-    return Number.isNaN(value);
+    if (Number.isNaN(value)) {
+        return true;
+    }
+    return false;
 };
 
 is.str = function(value) {
-    return typeof value === 'string';
+    if (typeof value === 'string') {
+        return true;
+    }
+    return false;
 };
 
 is.bool = function(value) {
-    return typeof value === 'boolean';
+    if (typeof value === 'boolean') {
+        return true;
+    }
+    return false;
 };
 
 is.undef = function(value) {
-    return typeof value === 'undefined';
+    if (value === undefined) {
+        return true;
+    }
+    return false;
 };
 
 is.def = function(value) {
-    return typeof value !== 'undefined';
+    if (value !== undefined) {
+        return true;
+    }
+    return false;
 };
 
 is.arr = function(value) {
-    return Array.isArray(value);
+    if (Array.isArray(value)) {
+        return true;
+    }
+    return false;
 };
 
 is.obj = function(value) {
-    return value !== null && typeof value === 'object' && !Array.isArray(value);
+    if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+        return true;
+    }
+    return false;
 };
 
 is.fun = function(value) {
-    return typeof value === 'function';
+    if (typeof value === 'function') {
+        return true;
+    }
+    return false;
 };
 
 is.truthy = function(value) {
-    return Boolean(value);
+    if (value) {
+        return true;
+    }
+    return false;
 };
 
 is.falsy = function(value) {
-    return !Boolean(value);
+    if (!value) {
+        return true;
+    }
+    return false;
 };

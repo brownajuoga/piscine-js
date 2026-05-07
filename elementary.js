@@ -25,15 +25,17 @@ function divide(a, b){
     return 1 + divide(a-b, b);
 }
 
-function modulo(a, b){
-     if (a < b) {
-        return 0;
+function modulo(a, b) {
+    if (b === 0) return undefined;
+    let absB = b;
+    if (b < 0) {
+        absB = -b;
     }
-    if(a < b){
+    if (a < 0) {
+        return -modulo(-a, absB);
+    }
+    if (a < absB) {
         return a;
     }
-    if(b < 0){
-        return -modulo(a, -b)
-    }
-    return modulo(a-b, b);
+    return modulo(a - absB, absB);
 }

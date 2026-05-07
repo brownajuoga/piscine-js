@@ -18,6 +18,9 @@ function divide(a, b){
     if(a < 0){
         return -divide(-a, b);
     }
+    if (a < b) {
+        return 0;
+    }
 
     return 1 + divide(a-b, b);
 }

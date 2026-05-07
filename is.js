@@ -1,11 +1,13 @@
 const is = {};
 
 is.num = function(value) {
-    return typeof value === 'number' && value === value;
+    if (typeof value !== 'number') return false;
+    if (Number.isNaN(value)) return false;
+    return true;
 };
 
 is.nan = function(value) {
-    return typeof value === 'number' && value !== value;
+    return Number.isNaN(value);
 };
 
 is.str = function(value) {
@@ -17,11 +19,11 @@ is.bool = function(value) {
 };
 
 is.undef = function(value) {
-    return value === undefined;
+    return typeof value === 'undefined';
 };
 
 is.def = function(value) {
-    return value !== undefined;
+    return typeof value !== 'undefined';
 };
 
 is.arr = function(value) {
@@ -37,9 +39,9 @@ is.fun = function(value) {
 };
 
 is.truthy = function(value) {
-    return !!value;
+    return Boolean(value);
 };
 
 is.falsy = function(value) {
-    return !value;
+    return !Boolean(value);
 };

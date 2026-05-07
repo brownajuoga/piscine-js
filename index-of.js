@@ -1,15 +1,15 @@
 function indexOf(arr, val){
-    for(i = 0; i < arr.length; i++){
+    for(let i = 0; i < arr.length; i++){
         if (arr[i] === val){
             return i;
         }
     }
-    return -1
+    return -1;
 }
 
 function lastIndexOf(arr, val){
     let res = -1;
-    for(i = 0; i < arr.length; i++){
+    for(let i = 0; i < arr.length; i++){
         if (arr[i] === val){
             res = i;
         }
@@ -18,7 +18,7 @@ function lastIndexOf(arr, val){
 }
 
 function includes(arr, val){
-    for(i = 0; i < arr.length; i++){
+    for(let i = 0; i < arr.length; i++){
         if (arr[i] === val){
             return true;
         }

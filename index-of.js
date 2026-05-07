@@ -3,6 +3,10 @@ function indexOf(arr, val, start){
     if(start > 0){
         i = start;
     }
+    if(start < 0){
+        i = arr.length + start;
+    }
+    
     for(i ; i < arr.length; i++){
         if (arr[i] === val){
             return i;
@@ -33,3 +37,4 @@ function includes(arr, val){
     }
     return false;
 }
+const t = 't'; 

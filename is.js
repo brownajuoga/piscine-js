@@ -1,45 +1,23 @@
 const is = {};
 
-is.num = function(value) {
-    return typeof value === 'number' && value === value;
-};
+is.num = (val) => typeof val === 'number' && !Number.isNaN(val);
 
-is.nan = function(value) {
-    return typeof value === 'number' && value !== value;
-};
+is.nan = (val) => Number.isNaN(val);
 
-is.str = function(value) {
-    return typeof value === 'string';
-};
+is.str = (val) => typeof val === 'string';
 
-is.bool = function(value) {
-    return typeof value === 'boolean';
-};
+is.bool = (val) => typeof val === 'boolean';
 
-is.undef = function(value) {
-    return value === undefined;
-};
+is.undef = (val) => typeof val === 'undefined';
 
-is.def = function(value) {
-    return value !== undefined;
-};
+is.def = (val) => typeof val !== 'undefined';
 
-is.arr = function(value) {
-    return Array.isArray(value);
-};
+is.arr = (val) => Array.isArray(val);
 
-is.obj = function(value) {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-};
+is.obj = (val) => typeof val === 'object' && !Array.isArray(val);
 
-is.fun = function(value) {
-    return typeof value === 'function';
-};
+is.fun = (val) => typeof val === 'function';
 
-is.truthy = function(value) {
-    return !!value;
-};
+is.truthy = (val) => !!val;
 
-is.falsy = function(value) {
-    return !value;
-};
+is.falsy = (val) => !val;

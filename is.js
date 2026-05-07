@@ -1,11 +1,11 @@
 const is = {};
 
 is.num = function(value) {
-    return typeof value === 'number' && Number.isFinite(value);
+    return typeof value === 'number' && !Number.isNaN(value);
 };
 
 is.nan = function(value) {
-    return typeof value === 'number' && Number.isNaN(value);
+    return Number.isNaN(value);
 };
 
 is.str = function(value) {
@@ -29,7 +29,7 @@ is.arr = function(value) {
 };
 
 is.obj = function(value) {
-    return value !== null && typeof value === 'object' && !Array.isArray(value);
+    return (value !== null && typeof value === 'object' && !Array.isArray(value)) || value === null;
 };
 
 is.fun = function(value) {

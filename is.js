@@ -1,11 +1,11 @@
 const is = {};
 
 is.num = function(value) {
-    return typeof value === 'number' && !isNaN(value);
+    return typeof value === 'number' && Number.isFinite(value);
 };
 
 is.nan = function(value) {
-    return typeof value === 'number' && isNaN(value);
+    return typeof value === 'number' && Number.isNaN(value);
 };
 
 is.str = function(value) {

@@ -1,6 +1,6 @@
 function floor(num) {
   if (num >= 0) {
-    for (let i = num/2; ; i++) {
+    for (let i = 0; ; i++) {
       if (i + 1 > num) return i
     }
   } else {

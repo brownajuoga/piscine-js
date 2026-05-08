@@ -8,7 +8,7 @@ const reverse = (arr) =>{
     }
     let ar = []
     for (let i = arr.length-1; i >= 0; i--){
-            ar = ar + arr[i]
+            ar.push(arr[i])
     }
     return ar
 }

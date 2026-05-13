@@ -2,7 +2,7 @@ function isValid(date) {
     if (date instanceof Date) {
         return !Number.isNaN(date.getTime());
     }
-    if (typeof date === 'number' || typeof date === 'string') {
+    if (typeof date === 'number') {
         const parsed = new Date(date);
         return !Number.isNaN(parsed.getTime());
     }

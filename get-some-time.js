@@ -9,10 +9,9 @@ function firstDayWeek(week, yearStr) {
     jan1.setUTCHours(0, 0, 0, 0);
 
     let jan1Day = jan1.getUTCDay();
-    if (jan1Day === 0) jan1Day = 7;
 
     let offsetToFirstMonday = 1 - jan1Day;
-    if (offsetToFirstMonday < 0) {
+    if (offsetToFirstMonday <= 0) {
         offsetToFirstMonday += 7;
     }
 

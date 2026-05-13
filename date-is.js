@@ -1,24 +1,36 @@
 function isValid(date) {
-    if (!(date instanceof Date)) return false;
-    return !Number.isNaN(date.getTime());
+    if (date instanceof Date) {
+        return !Number.isNaN(date.getTime());
+    }
+    if (typeof date === 'number' || typeof date === 'string') {
+        const parsed = new Date(date);
+        return !Number.isNaN(parsed.getTime());
+    }
+    return false;
 }
 
 function isAfter(date1, date2) {
     if (!isValid(date1) || !isValid(date2)) return false;
-    return date1.getTime() > date2.getTime();
+    const d1 = date1 instanceof Date ? date1 : new Date(date1);
+    const d2 = date2 instanceof Date ? date2 : new Date(date2);
+    return d1.getTime() > d2.getTime();
 }
 
 function isBefore(date1, date2) {
     if (!isValid(date1) || !isValid(date2)) return false;
-    return date1.getTime() < date2.getTime();
+    const d1 = date1 instanceof Date ? date1 : new Date(date1);
+    const d2 = date2 instanceof Date ? date2 : new Date(date2);
+    return d1.getTime() < d2.getTime();
 }
 
 function isFuture(date) {
     if (!isValid(date)) return false;
-    return date.getTime() > Date.now();
+    const d = date instanceof Date ? date : new Date(date);
+    return d.getTime() > Date.now();
 }
 
 function isPast(date) {
     if (!isValid(date)) return false;
-    return date.getTime() < Date.now();
+    const d = date instanceof Date ? date : new Date(date);
+    return d.getTime() < Date.now();
 }

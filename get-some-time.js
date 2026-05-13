@@ -1,22 +1,21 @@
 function firstDayWeek(week, yearStr) {
     const year = parseInt(yearStr, 10);
-    const jan1 = new Date(year, 0, 1);
-    const jan1Day = jan1.getDay();
+    const jan1 = new Date(Date.UTC(year, 0, 1));
+    const jan1Day = jan1.getUTCDay();
     
     let firstMondayOffset = 1 - jan1Day;
     if (firstMondayOffset > 0) {
         firstMondayOffset -= 7;
     }
     
-    const targetTime = jan1.getTime() + (firstMondayOffset + (week - 1) * 7) * 24 * 60 * 60 * 1000;
-    const targetDate = new Date(targetTime);
+    const targetDate = new Date(Date.UTC(year, 0, 1 + firstMondayOffset + (week - 1) * 7));
     
-    if (targetDate.getFullYear() < year) {
+    if (targetDate.getUTCFullYear() < year) {
         return `01-01-${yearStr}`;
     }
     
-    const day = String(targetDate.getDate()).padStart(2, '0');
-    const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+    const day = String(targetDate.getUTCDate()).padStart(2, '0');
+    const month = String(targetDate.getUTCMonth() + 1).padStart(2, '0');
     
     return `${day}-${month}-${yearStr}`;
 }
